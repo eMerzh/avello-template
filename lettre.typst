@@ -1,0 +1,25 @@
+#import "avello.typ": lettre
+
+#show: lettre.with(
+  expediteur: ($for(expediteur)$[$expediteur$],$endfor$),
+  destinataire: (
+$if(destinataire.organisation)$
+    organisation: [$destinataire.organisation$],
+$endif$
+$if(destinataire.contact)$
+    contact: [$destinataire.contact$],
+$endif$
+$if(destinataire.fonction)$
+    fonction: [$destinataire.fonction$],
+$endif$
+    adresse: ($for(destinataire.adresse)$[$destinataire.adresse$],$endfor$),
+  ),
+$if(date)$
+  date: [$date$],
+$endif$
+$if(salutation)$
+  salutation: [$salutation$],
+$endif$
+)
+
+$body$

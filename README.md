@@ -1,0 +1,57 @@
+# Courrier Avello
+
+Écrire une lettre Avello en Markdown et la convertir en PDF avec la mise en page du modèle officiel : logo et coordonnées de l'asbl en bas de la première page, motifs « AV » sur toutes les pages, destinataire placé pour une enveloppe à fenêtre.
+
+## Prérequis
+
+- [Pandoc](https://pandoc.org) 3 ou plus récent
+- [Typst](https://typst.app) 0.15 ou plus récent : `brew install typst`
+
+La police Open Sans est fournie dans `fonts/` : rien à installer.
+
+## Utilisation
+
+Écrire la lettre dans un fichier Markdown (voir `exemple.md`), puis, depuis ce dossier :
+
+```sh
+pandoc lettre.md -o lettre.pdf --template=lettre.typst --pdf-engine=typst --pdf-engine-opt=--font-path=fonts
+```
+
+## Champs de la lettre
+
+```yaml
+---
+expediteur:                      # bloc de la locale, en haut à gauche
+  - Avello
+  - Locale de Namur
+  - Rue de Fer 1
+  - 5000 Namur
+  - T +32 81 00 00 00
+  - namur@avello.org
+destinataire:
+  organisation: Ville de Namur
+  contact: Madame Jeanne Dupont  # affiché en gras
+  fonction: Échevine de la Mobilité
+  adresse:
+    - Esplanade de l'Hôtel de Ville 1
+    - 5000 Namur
+date: 4 décembre 2026            # facultatif, date du jour en français par défaut
+salutation: Madame l'Échevine,   # facultatif
+---
+
+Corps de la lettre, un paragraphe par bloc de texte.
+```
+
+Tous les champs acceptent le formatage Markdown (`*italique*`, `**gras**`). Le gras italique n'a pas de fichier de police dédié : préférer l'un ou l'autre.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `avello.typ` | Mise en page : marges, logo, motifs, blocs d'adresse, interligne, date |
+| `lettre.typst` | Template Pandoc qui transmet les champs YAML à `avello.typ` |
+| `assets/` | Logo et motif, extraits du modèle Word |
+| `fonts/` | Open Sans : regular, bold, italic |
+| `exemple.md` | Lettre d'exemple |
+
+Les positions et tailles se règlent dans `avello.typ`.

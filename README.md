@@ -17,6 +17,11 @@ La police Open Sans est fournie dans `fonts/` : rien à installer.
 pandoc lettre.md -o lettre.pdf --template=lettre.typst --pdf-engine=typst --pdf-engine-opt=--font-path=fonts
 ```
 
+Les titres reprennent le mauve Avello avec un filet orange. Les en-têtes des
+tableaux ont un fond mauve et un texte blanc gras ; les cellules sont alignées
+à gauche avec des bordures grises. Les couleurs et les styles se règlent dans
+`avello.typ`.
+
 ## Champs de la lettre
 
 ```yaml

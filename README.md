@@ -17,6 +17,19 @@ La police Open Sans est fournie dans `fonts/` : rien à installer.
 pandoc lettre.md -o lettre.pdf --template=lettre.typst --pdf-engine=typst --pdf-engine-opt=--font-path=fonts
 ```
 
+Variante HTML : la lettre s'ouvre dans un navigateur, découpée en pages A4 par
+[Paged.js](https://pagedjs.org), et s'imprime en PDF avec Cmd+P (marges : aucune,
+graphiques d'arrière-plan : activés).
+
+```sh
+pandoc lettre.md -s -o lettre.html --embed-resources --template=lettre.html --css=avello.css --lua-filter=date-du-jour.lua
+```
+
+`--embed-resources` intègre CSS, polices, images et Paged.js dans le fichier HTML.
+Sans cette option, le HTML pointe vers `avello.css` (pratique pour ajuster le style),
+mais doit être servi en HTTP, Paged.js ne pouvant pas lire le CSS depuis `file://` :
+`python3 -m http.server`, puis http://localhost:8000/lettre.html.
+
 Les titres reprennent le mauve Avello avec un filet orange. Les en-têtes des
 tableaux ont un fond mauve et un texte blanc gras ; les cellules sont alignées
 à gauche avec des bordures grises. Les couleurs et les styles se règlent dans
@@ -55,6 +68,8 @@ Tous les champs acceptent le formatage Markdown (`*italique*`, `**gras**`). Le g
 |---|---|
 | `avello.typ` | Mise en page : marges, logo, motifs, blocs d'adresse, interligne, date |
 | `lettre.typst` | Template Pandoc qui transmet les champs YAML à `avello.typ` |
+| `lettre.html`, `avello.css` | Variante HTML : template Pandoc et mise en page pour WeasyPrint |
+| `date-du-jour.lua` | Filtre Pandoc : date du jour en français si `date` est absent |
 | `assets/` | Logo et motif, extraits du modèle Word |
 | `fonts/` | Open Sans : regular, bold, italic |
 | `exemple.md` | Lettre d'exemple |

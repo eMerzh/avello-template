@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+  <meta charset="utf-8">
+  <title>$if(title)$$title$$else$Lettre Avello$endif$</title>
+$for(css)$
+  <link rel="stylesheet" href="$css$">
+$endfor$
+  <style media="screen">
+    html { background: #eee; }
+    .pagedjs_page { margin: 1.5rem auto; box-shadow: 0 2px 18px #0003; }
+  </style>
+  <script src="$if(pagedjs)$$pagedjs$$else$https://unpkg.com/pagedjs@0.4.3/dist/paged.polyfill.js$endif$"></script>
+</head>
+<body>
+  <header class="en-tete">
+    <address class="expediteur">
+$for(expediteur)$
+      $expediteur$<br>
+$endfor$
+    </address>
+    <address class="destinataire">
+$if(destinataire.organisation)$
+      $destinataire.organisation$<br>
+$endif$
+$if(destinataire.contact)$
+      <strong>$destinataire.contact$</strong><br>
+$endif$
+$if(destinataire.fonction)$
+      $destinataire.fonction$<br>
+$endif$
+$for(destinataire.adresse)$
+      $destinataire.adresse$<br>
+$endfor$
+    </address>
+  </header>
+  <p class="date">$date$</p>
+$if(salutation)$
+  <p class="salutation">$salutation$</p>
+$endif$
+$body$
+</body>
+</html>

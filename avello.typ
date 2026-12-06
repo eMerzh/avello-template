@@ -110,7 +110,7 @@
   show heading.where(level: 1): titre => titre-souligne(titre, 13pt, 1pt)
   show heading.where(level: 2): titre => titre-souligne(titre, 12pt, 0.8pt)
   show heading.where(level: 3): titre => {
-    set text(fill: mauve, size: 10pt, weight: "bold", top-edge: 0pt, bottom-edge: 0pt)
+    set text(fill: mauve, size: 10pt, weight: "bold", top-edge: "cap-height", bottom-edge: "baseline")
     block(above: 0.6em, below: 0.25em, sticky: true, titre.body)
   }
   corps
@@ -149,6 +149,8 @@
   show: styles-titres
   show: styles-figures
   show: styles-tableaux
+  show link: set text(fill: mauve)
+  show link: underline
 
   reserver-place-logo
   bloc-expediteur(expediteur)

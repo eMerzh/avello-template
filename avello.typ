@@ -57,6 +57,14 @@
   place(top + left, dx: 161.6mm, dy: 190mm, image("assets/motif.png", width: 34.8mm))
 }
 
+// "2 / 3" at the bottom right, left out when the letter fits on one page.
+#let numero-de-page = context {
+  if counter(page).final().first() > 1 {
+    set text(font: police, size: 7.5pt, fill: gris-legende)
+    align(right + horizon, counter(page).display("1 / 1", both: true))
+  }
+}
+
 // Keeps the body text from running over the logo on page 1.
 #let reserver-place-logo = context {
   if here().page() == 1 {
@@ -142,7 +150,13 @@
   // Space between two lines of the same paragraph.
   let espace-ligne = interligne - taille-texte
 
-  set page(paper: "a4", margin: marges, background: fond-de-page)
+  set page(
+    paper: "a4",
+    margin: marges,
+    background: fond-de-page,
+    footer: numero-de-page,
+    footer-descent: 0pt,
+  )
   set text(font: police, size: taille-texte, lang: "fr", region: "BE", hyphenate: false, top-edge: 1em, bottom-edge: 0em)
   // Paragraphs are separated by one blank line.
   set par(leading: espace-ligne, spacing: interligne + espace-ligne)

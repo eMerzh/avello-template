@@ -1,6 +1,6 @@
 # Courrier Avello
 
-Écrire une lettre Avello en Markdown et la convertir en PDF avec la mise en page du modèle officiel : logo et coordonnées de l'asbl en bas de la première page, motifs « AV » sur toutes les pages, destinataire placé pour une enveloppe à fenêtre.
+Écrire une lettre Avello en Markdown et la convertir en PDF avec la mise en page du modèle officiel : logo et coordonnées de l'asbl en bas de la première page, motifs « AV » sur toutes les pages, destinataire placé pour une enveloppe à fenêtre, pages numérotées en bas à droite (« 2 / 3 ») dès que la lettre dépasse une page.
 
 ## Prérequis
 
@@ -68,7 +68,7 @@ Tous les champs acceptent le formatage Markdown (`*italique*`, `**gras**`). Le g
 |---|---|
 | `avello.typ` | Mise en page : marges, logo, motifs, blocs d'adresse, interligne, date |
 | `lettre.typst` | Template Pandoc qui transmet les champs YAML à `avello.typ` |
-| `lettre.html`, `avello.css` | Variante HTML : template Pandoc et mise en page pour WeasyPrint |
+| `lettre.html`, `avello.css` | Variante HTML : template Pandoc et mise en page pour Paged.js |
 | `date-du-jour.lua` | Filtre Pandoc : date du jour en français si `date` est absent |
 | `assets/` | Logo et motif, extraits du modèle Word |
 | `fonts/` | Open Sans : regular, bold, italic |

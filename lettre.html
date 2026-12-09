@@ -11,6 +11,15 @@ $endfor$
     .pagedjs_page { margin: 1.5rem auto; box-shadow: 0 2px 18px #0003; }
   </style>
   <script src="$if(pagedjs)$$pagedjs$$else$https://unpkg.com/pagedjs@0.4.3/dist/paged.polyfill.js$endif$"></script>
+  <script>
+    // Flags one-page letters so avello.css can hide the page number.
+    class PageCount extends Paged.Handler {
+      afterRendered(pages) {
+        document.documentElement.classList.toggle("une-seule-page", pages.length === 1);
+      }
+    }
+    Paged.registerHandlers(PageCount);
+  </script>
 </head>
 <body>
   <header class="en-tete">

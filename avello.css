@@ -33,6 +33,13 @@
   size: A4;
   margin: 22.6mm 12.5mm 10mm 60mm;
   background: url("assets/motif.png") 161.6mm 190mm / 34.8mm auto no-repeat #fff;
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    color: var(--gris-legende);
+    font-size: 7.5pt;
+    vertical-align: middle;
+  }
 }
 
 /* 10mm margin plus 47mm kept free for the logo. */
@@ -41,6 +48,17 @@
   background:
     url("assets/logo.png") 12.5mm 231.84mm / 65.7mm auto no-repeat,
     url("assets/motif.png") 161.6mm 190mm / 34.8mm auto no-repeat #fff;
+
+  /* Same height as on the other pages, despite the taller bottom margin. */
+  @bottom-right {
+    vertical-align: bottom;
+    padding-bottom: 3.6mm;
+  }
+}
+
+/* Class set by lettre.html: no page number on a one-page letter. */
+.une-seule-page .pagedjs_margin-bottom-right {
+  display: none;
 }
 
 html {
